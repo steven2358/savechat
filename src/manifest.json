@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "SaveChat",
+  "version": "1.0.0",
+  "description": "Export AI chatbot conversations to PDF, Markdown, or text",
+  "author": "Steven Van Vaerenbergh",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "SaveChat"
+  },
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["connectors/chatgpt.js", "scripts/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": ["connectors/claude.js", "scripts/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://m365.cloud.microsoft/*"
+      ],
+      "js": ["connectors/copilot_m365.js", "scripts/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://copilot.microsoft.com/*"
+      ],
+      "js": ["connectors/copilot.js", "scripts/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chat.mistral.ai/*"
+      ],
+      "js": ["connectors/mistral.js", "scripts/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": ["connectors/gemini.js", "scripts/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
